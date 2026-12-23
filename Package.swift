@@ -8,7 +8,7 @@ let package = Package(
         .macOS(.v14)
     ],
     dependencies: [
-        .package(url: "https://github.com/codelynx/SwiftOpenUI.git", branch: "main")
+        .package(url: "https://github.com/codelynx/SwiftOpenUI.git", branch: "develop")
     ],
     targets: [
         .executableTarget(
