@@ -5,7 +5,11 @@
     //  Created by Orlando Ackermann on 10.02.26.
     //
 
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 struct GraphThumbnail: View {
     @EnvironmentObject var themeManager: ThemeManager

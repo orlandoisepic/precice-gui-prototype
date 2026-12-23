@@ -1,4 +1,8 @@
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 struct DashboardCard<Content: View>: View {
     let title: String

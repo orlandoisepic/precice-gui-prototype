@@ -4,9 +4,12 @@
 //
 //  Created by Orlando Ackermann on 07.02.26.
 //
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
-// 1. Define the Palette 🎨
 enum AppAccentColor: String, CaseIterable, Codable {
     case blue, purple, pink, red, orange, yellow, green, gray
     

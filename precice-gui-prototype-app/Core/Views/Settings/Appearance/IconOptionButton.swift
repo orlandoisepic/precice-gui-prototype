@@ -5,7 +5,11 @@
     //  Created by Orlando Ackermann on 06.02.26.
     //
 
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
     // Helper for the Icon Button
 struct IconOptionButton: View {

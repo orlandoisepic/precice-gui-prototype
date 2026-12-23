@@ -5,7 +5,11 @@
 //  Created by Orlando Ackermann on 05.02.26.
 //
 
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 enum SidebarItem: Hashable {
     case project(String)

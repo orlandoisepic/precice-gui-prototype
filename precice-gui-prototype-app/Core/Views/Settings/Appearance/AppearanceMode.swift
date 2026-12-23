@@ -1,4 +1,8 @@
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 enum AppearanceMode: String, CaseIterable, Identifiable {
     case system = "System"

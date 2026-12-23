@@ -5,7 +5,11 @@
     //  Created by Orlando Ackermann on 08.02.26.
     //
 
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 struct CopyButton: View {
         // Function to get the clean text

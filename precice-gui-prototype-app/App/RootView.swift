@@ -1,4 +1,8 @@
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 struct RootView: View {
     @EnvironmentObject var navManager: AppNavigationManager

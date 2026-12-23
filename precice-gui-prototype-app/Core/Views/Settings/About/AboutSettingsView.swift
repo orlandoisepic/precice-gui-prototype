@@ -4,7 +4,11 @@
 //
 //  Created by Orlando Ackermann on 06.02.26.
 //
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 struct AboutSettingsView: View {
     // Get the current app version automatically from the Bundle

@@ -1,4 +1,8 @@
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 struct AppearanceSettingsView: View {
         // We need to bind to the manager to change the icon

@@ -1,5 +1,9 @@
 
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 struct ProjectSidebarView: View {
     @ObservedObject var viewModel: GraphCanvasViewModel
