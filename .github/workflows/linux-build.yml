@@ -1,16 +1,10 @@
-#
-//  linux-build.yml
-//  precice-gui-prototype
-//
-//  Created by Orlando Ackermann on 23.12.26.
-//
-
 
 name: Linux Build Check
 
 on:
   push:
-    branches: [ "linux-port" ]
+    branches:
+      - linux
 
 jobs:
   build:
