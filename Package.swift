@@ -1,12 +1,5 @@
-//
-//  Package.swift
-//  precice-gui-prototype
-//
-//  Created by Orlando Ackermann on 23.12.26.
-//
-
-
 // swift-tools-version: 5.9
+
 import PackageDescription
 
 let package = Package(
