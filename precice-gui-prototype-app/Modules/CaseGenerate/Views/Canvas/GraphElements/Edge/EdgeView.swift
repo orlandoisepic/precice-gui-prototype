@@ -1,4 +1,8 @@
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 struct EdgeView: View {
     @Binding var edge: Edge

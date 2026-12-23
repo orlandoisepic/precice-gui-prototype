@@ -1,4 +1,8 @@
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 struct DetachedStatusIcon: View {
     @State private var showInfo = false

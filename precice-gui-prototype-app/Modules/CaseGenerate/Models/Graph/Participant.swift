@@ -1,5 +1,9 @@
 
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 struct Participant: Identifiable, Codable {
     var id: UUID

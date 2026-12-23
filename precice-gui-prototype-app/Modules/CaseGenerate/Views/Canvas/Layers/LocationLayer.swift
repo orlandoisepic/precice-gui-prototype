@@ -4,7 +4,11 @@
 //
 //  Created by Orlando Ackermann on 21.09.26.
 //
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 struct LocationLayer: View {
     @ObservedObject var viewModel: GraphCanvasViewModel

@@ -6,9 +6,13 @@
 //
 
 
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
-// 1. Define the Types
+// Define the Types
 enum ParticipantDimensionality: String, Codable, CaseIterable {
     case twoD = "2D"
     case threeD = "3D"

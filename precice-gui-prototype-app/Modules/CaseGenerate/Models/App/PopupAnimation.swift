@@ -4,7 +4,11 @@
     
     //  Created by Orlando Ackermann on 06.02.26.
     //
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
     // A helper modifier to make anything "Pop" in when created
 struct PopupAnimation: ViewModifier {

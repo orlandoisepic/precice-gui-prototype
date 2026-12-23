@@ -5,7 +5,11 @@
 //  Created by Orlando Ackermann on 07.02.26.
 //
 
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 extension ParticipantNodeView {
     

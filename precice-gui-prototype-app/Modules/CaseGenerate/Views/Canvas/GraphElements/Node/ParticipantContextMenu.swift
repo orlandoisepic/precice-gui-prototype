@@ -6,7 +6,11 @@
 //
 
 
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 struct ParticipantContextMenu: View {
     let currentDimensionality: ParticipantDimensionality?

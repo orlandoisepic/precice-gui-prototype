@@ -4,7 +4,11 @@
 //
 //  Created by Orlando Ackermann on 09.02.26.
 //
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 struct WarningMessage: View {
     @Binding var isEditable: Bool

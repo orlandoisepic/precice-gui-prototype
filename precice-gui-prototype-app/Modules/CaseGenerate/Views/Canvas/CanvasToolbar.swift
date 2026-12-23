@@ -6,7 +6,11 @@
     //
 
 
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 struct CanvasToolbar: View {
     @ObservedObject var viewModel: GraphCanvasViewModel

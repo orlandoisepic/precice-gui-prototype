@@ -6,7 +6,11 @@
 //
 
 
+#if os(macOS)
 import SwiftUI
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 enum LocationType: String, Codable, CaseIterable {
     case surface = "surface"
