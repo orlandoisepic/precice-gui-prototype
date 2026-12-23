@@ -17,6 +17,7 @@
 import SwiftUI
 #elseif os(Linux)
 import SwiftOpenUI
+import Foundation
 #endif
 
 class FileWatcher {

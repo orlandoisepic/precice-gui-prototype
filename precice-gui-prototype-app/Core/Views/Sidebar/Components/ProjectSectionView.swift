@@ -9,7 +9,9 @@
 import SwiftUI
 #elseif os(Linux)
 import SwiftOpenUI
+import Foundation
 #endif
+
 // Top level project folder sidebar entry
 struct ProjectSectionView: View {
     let project: String

@@ -8,6 +8,7 @@
 import SwiftUI
 #elseif os(Linux)
 import SwiftOpenUI
+import Foundation
 #endif
 
     // Arrow indicating the direction of the edge

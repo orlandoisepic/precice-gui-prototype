@@ -18,6 +18,7 @@
 import SwiftUI
 #elseif os(Linux)
 import SwiftOpenUI
+import Foundation
 #endif
 
 struct CloseSidebarButton: View {

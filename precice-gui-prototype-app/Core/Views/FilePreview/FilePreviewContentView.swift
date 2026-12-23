@@ -9,7 +9,9 @@
 import SwiftUI
 #elseif os(Linux)
 import SwiftOpenUI
+import Foundation
 #endif
+
     // TODO This needs to be updated to receive the correct buttons depending on which app we are in
 struct FilePreviewContentView: View {
     let data: PreviewData

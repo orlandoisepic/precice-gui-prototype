@@ -3,7 +3,9 @@
 import SwiftUI
 #elseif os(Linux)
 import SwiftOpenUI
+import Foundation
 #endif
+
     // A grid pattern that looks like it extends beyond the open window
     // (i.e., if the window is enlarged / the backround is moved, the grid is still there)
 struct InfiniteGridPattern: Shape {

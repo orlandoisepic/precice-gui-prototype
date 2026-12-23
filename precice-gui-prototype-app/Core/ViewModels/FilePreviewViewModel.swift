@@ -11,6 +11,7 @@ import SwiftUI
 import Combine
 #elseif os(Linux)
 import SwiftOpenUI
+import Foundation
 #endif
 
 class FilePreviewViewModel: ObservableObject {
@@ -18,7 +19,7 @@ class FilePreviewViewModel: ObservableObject {
     @Published var isLoading: Bool = false
     @Published var errorMessage: String? = nil
     
-        // ✅ Track if the user has unsaved changes
+        // Track if the user has unsaved changes
     @Published var isDirty: Bool = false
     
     private var watcher: FileWatcher?

@@ -2,6 +2,7 @@
 import SwiftUI
 #elseif os(Linux)
 import SwiftOpenUI
+import Foundation
 #endif
 
 enum AppearanceMode: String, CaseIterable, Identifiable {

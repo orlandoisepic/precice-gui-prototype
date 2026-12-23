@@ -4,6 +4,7 @@ import SwiftUI
 import Combine
 #elseif os(Linux)
 import SwiftOpenUI
+import Foundation
 #endif
 
 

@@ -8,6 +8,7 @@
 import SwiftUI
 #elseif os(Linux)
 import SwiftOpenUI
+import Foundation
 #endif
 
 // Draw a path for the given coordinates

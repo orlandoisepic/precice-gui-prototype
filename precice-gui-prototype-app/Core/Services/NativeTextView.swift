@@ -4,6 +4,7 @@ import SwiftUI
 import AppKit
 #elseif os(Linux)
 import SwiftOpenUI
+import Foundation
 #endif
 
 struct NativeTextView: NSViewRepresentable {

@@ -8,6 +8,7 @@
 import SwiftUI
 #elseif os(Linux)
 import SwiftOpenUI
+import Foundation
 #endif
 
     // A layer to connect nodes on
