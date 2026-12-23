@@ -7,10 +7,10 @@
 
 #if os(macOS)
 import SwiftUI
+import Combine
 #elseif os(Linux)
 import SwiftOpenUI
 #endif
-import Combine
 
 /// Different sub-apps
 enum AppRoute {

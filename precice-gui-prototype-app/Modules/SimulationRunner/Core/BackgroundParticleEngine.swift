@@ -5,8 +5,13 @@
 //  Created by Orlando Ackermann on 08.02.26.
 //
 
+#if os(macOS)
 import SwiftUI
 import Combine
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
+
     // Background with "meteors"
 class BackgroundParticleEngine: ObservableObject {
     @Published var pulses: [NetworkPulse] = []

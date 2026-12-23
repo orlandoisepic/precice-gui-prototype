@@ -4,8 +4,12 @@
 //
 //  Created by Orlando Ackermann on 08.02.26.
 //
+#if os(macOS)
 import SwiftUI
 import Combine
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
 
 struct GameHUD: View {
     @ObservedObject var engine: SimulationEngine

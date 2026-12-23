@@ -1,5 +1,11 @@
+
+#if os(macOS)
 import SwiftUI
 import Combine
+#elseif os(Linux)
+import SwiftOpenUI
+#endif
+
 
 class ThemeManager: ObservableObject {
         // Publish the appearance mode
