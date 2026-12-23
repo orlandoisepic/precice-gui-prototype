@@ -8,12 +8,14 @@
 
 /* Begin PBXBuildFile section */
 		555E6BE32F4C757500B03DD6 /* .gitignore in Resources */ = {isa = PBXBuildFile; fileRef = 555E6B652F4C757500B03DD6 /* .gitignore */; };
+		5593B71430DB898A002C4E11 /* Package.swift in Resources */ = {isa = PBXBuildFile; fileRef = 5593B71330DB898A002C4E11 /* Package.swift */; };
 		55EDA5FA2F4CC51100EAE46F /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 55EDA5F92F4CC51100EAE46F /* README.md */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		555E6B652F4C757500B03DD6 /* .gitignore */ = {isa = PBXFileReference; lastKnownFileType = text; path = .gitignore; sourceTree = "<group>"; };
 		5575BC7A2F34AF69001EEDB1 /* precice-gui-prototype.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "precice-gui-prototype.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		5593B71330DB898A002C4E11 /* Package.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Package.swift; sourceTree = "<group>"; };
 		55EDA5F92F4CC51100EAE46F /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -21,6 +23,11 @@
 		5575BC7C2F34AF69001EEDB1 /* precice-gui-prototype-app */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "precice-gui-prototype-app";
+			sourceTree = "<group>";
+		};
+		5593B71530DB89C4002C4E11 /* .github */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = .github;
 			sourceTree = "<group>";
 		};
 		55B9DB9A2F3CC578000693A4 /* docs */ = {
@@ -47,6 +54,8 @@
 		5575BC712F34AF69001EEDB1 = {
 			isa = PBXGroup;
 			children = (
+				5593B71530DB89C4002C4E11 /* .github */,
+				5593B71330DB898A002C4E11 /* Package.swift */,
 				55EDA5F92F4CC51100EAE46F /* README.md */,
 				555E6B652F4C757500B03DD6 /* .gitignore */,
 				55B9DB9A2F3CC578000693A4 /* docs */,
@@ -80,6 +89,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				5575BC7C2F34AF69001EEDB1 /* precice-gui-prototype-app */,
+				5593B71530DB89C4002C4E11 /* .github */,
 				55B9DB9A2F3CC578000693A4 /* docs */,
 			);
 			name = "precice-gui-prototype";
@@ -128,6 +138,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5593B71430DB898A002C4E11 /* Package.swift in Resources */,
 				555E6BE32F4C757500B03DD6 /* .gitignore in Resources */,
 				55EDA5FA2F4CC51100EAE46F /* README.md in Resources */,
 			);

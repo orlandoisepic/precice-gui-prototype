@@ -1,0 +1,28 @@
+#
+//  linux-build.yml
+//  precice-gui-prototype
+//
+//  Created by Orlando Ackermann on 23.12.26.
+//
+
+
+name: Linux Build Check
+
+on:
+  push:
+    branches: [ "linux-port" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    container: swift:5.10-noble
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install GTK4 dependencies
+        run: |
+          apt-get update
+          apt-get install -y libgtk-4-dev pkg-config
+
+      - name: Build with SwiftOpenUI
+        run: swift build
