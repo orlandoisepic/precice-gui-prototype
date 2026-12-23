@@ -1,10 +1,10 @@
 
 #if os(macOS)
 import SwiftUI
+import AppKit
 #elseif os(Linux)
 import SwiftOpenUI
 #endif
-import AppKit
 
 struct NativeTextView: NSViewRepresentable {
     @Binding var text: String
