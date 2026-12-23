@@ -1,5 +1,9 @@
 import Foundation
-import CoreServices // Required for FSEvents
+#if os(macOS)
+import CoreServices
+#elseif os(Linux)
+// Nothing yet
+#endif
 
 class FolderMonitor {
     private var stream: FSEventStreamRef?
