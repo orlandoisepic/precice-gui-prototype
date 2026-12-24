@@ -296,12 +296,24 @@ extension GraphCanvasViewModel {
                 participants[index].locationNodes[info.index].angle = info.angle
             }
         } else {
+#if os(macOS)
                 // Animate to make it smooth once the drag is over
-            withAnimation(.spring(response: self.nodeMovementResponse, dampingFraction: self.nodeMovementDamping)) {
+            withAnimation(
+                .spring(
+                    response: self.nodeMovementResponse,
+                    dampingFraction: self.nodeMovementDamping
+                )
+            ) {
                 for info in infos {
-                    participants[index].locationNodes[info.index].angle = info.angle
+                    participants[index]
+                        .locationNodes[info.index].angle = info.angle
                 }
             }
+#else
+            for info in infos {
+                participants[index].locationNodes[info.index].angle = info.angle
+            }
+#endif
         }
     }
     
