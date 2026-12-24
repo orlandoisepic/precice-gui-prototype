@@ -1,4 +1,3 @@
-
 #if os(macOS)
 import SwiftUI
 import Combine
@@ -16,7 +15,7 @@ class ThemeManager: ObservableObject {
                 .set(appearanceMode.rawValue, forKey: "appearanceMode")
         }
     }
-
+    
     @Published var currentIconName: String {
         didSet {
             UserDefaults.standard.set(currentIconName, forKey: "appIconName")
@@ -46,7 +45,8 @@ class ThemeManager: ObservableObject {
         self.accentColor = AppAccentColor(rawValue: savedColor) ?? .blue
         
         updateDockIcon()
-
+        
+#if os(macOS)
             // The Safeguard: Listen for macOS system changes
         DistributedNotificationCenter.default().addObserver(
             self,
@@ -54,8 +54,10 @@ class ThemeManager: ObservableObject {
             name: NSNotification.Name("AppleInterfaceThemeChangedNotification"),
             object: nil
         )
+#endif
     }
     
+#if os(macOS)
     @objc private func systemThemeChanged() {
             // This is the safeguard!
             // It tells every view: "Re-read my effectiveScheme property now!"
@@ -67,9 +69,11 @@ class ThemeManager: ObservableObject {
     deinit {
         DistributedNotificationCenter.default().removeObserver(self)
     }
+#endif
     
         // Update the app icon in Dock
     private func updateDockIcon() {
+#if os(macOS)
         if currentIconName == "Default" {
             
             if let image = NSImage(named: "AppIcon") {
@@ -81,6 +85,7 @@ class ThemeManager: ObservableObject {
                 NSApplication.shared.applicationIconImage = image
             }
         }
+#endif
     }
         // Helper for the App file
     var selectedScheme: ColorScheme? {
@@ -94,8 +99,15 @@ class ThemeManager: ObservableObject {
         if let explicitColorScheme = appearanceMode.colorScheme {
             return explicitColorScheme
         } else {
+#if os(macOS)
                 // Apparently macOS appearance names are aqua (light) and dark-aqua (dark)
-            return NSApp.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? .dark : .light
+            return NSApp.effectiveAppearance
+                .bestMatch(
+                    from: [.darkAqua, .aqua]
+                ) == .darkAqua ? .dark : .light
+#else
+            return .light
+#endif
         }
     }
 }
