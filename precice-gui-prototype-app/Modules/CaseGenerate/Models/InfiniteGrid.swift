@@ -12,6 +12,12 @@ struct InfiniteGridPattern: Shape {
     var panOffset: CGPoint
     let spacing: CGFloat = 30
     
+#if os(Linux)
+    var body: some View {
+        Color.clear
+    }
+#endif
+    
     func path(in rect: CGRect) -> Path {
         var path = Path()
         
