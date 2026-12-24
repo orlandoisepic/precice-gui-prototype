@@ -2,10 +2,6 @@
 #if os(macOS)
 import SwiftUI
 import AppKit
-#elseif os(Linux)
-import SwiftOpenUI
-import Foundation
-#endif
 
 struct NativeTextView: NSViewRepresentable {
     @Binding var text: String
@@ -47,7 +43,10 @@ struct NativeTextView: NSViewRepresentable {
         textView.textContainer?.widthTracksTextView = false
         
             // Give the container infinite width so it never wraps
-        textView.textContainer?.containerSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
+        textView.textContainer?.containerSize = NSSize(
+            width: CGFloat.greatestFiniteMagnitude,
+            height: CGFloat.greatestFiniteMagnitude
+        )
         
             // Allow the text view to grow horizontally
         textView.isHorizontallyResizable = true
@@ -56,10 +55,16 @@ struct NativeTextView: NSViewRepresentable {
         textView.textContainer?.lineFragmentPadding = 0
         
             // Set the max size to infinite so it doesn't get clamped
-        textView.maxSize = NSSize(width: CGFloat.greatestFiniteMagnitude, height: CGFloat.greatestFiniteMagnitude)
+        textView.maxSize = NSSize(
+            width: CGFloat.greatestFiniteMagnitude,
+            height: CGFloat.greatestFiniteMagnitude
+        )
         
             // Ensure it starts at least as wide as the available space (for clicking empty areas)
-        textView.minSize = NSSize(width: contentSize.width, height: contentSize.height)
+        textView.minSize = NSSize(
+            width: contentSize.width,
+            height: contentSize.height
+        )
         
             // --- 3. Visual Styling ---
         textView.isRichText = false
@@ -81,7 +86,9 @@ struct NativeTextView: NSViewRepresentable {
     }
     
     func updateNSView(_ nsScrollView: NSScrollView, context: Context) {
-        guard let textView = nsScrollView.documentView as? NSTextView else { return }
+        guard let textView = nsScrollView.documentView as? NSTextView else {
+            return
+        }
         
             // Update Text
         if textView.string != text {
@@ -90,7 +97,7 @@ struct NativeTextView: NSViewRepresentable {
             textView.string = text
                 // Only restore if the text length permits (prevent crash on delete)
             if let firstRange = selectedRanges.first as? NSRange,
-                firstRange.upperBound <= text.count {
+               firstRange.upperBound <= text.count {
                 textView.selectedRanges = selectedRanges
             }
         }
@@ -106,7 +113,10 @@ struct NativeTextView: NSViewRepresentable {
     }
     
     private func updateAppearance(_ textView: NSTextView) {
-        let font = NSFont.monospacedSystemFont(ofSize: fontSize, weight: .regular)
+        let font = NSFont.monospacedSystemFont(
+            ofSize: fontSize,
+            weight: .regular
+        )
         textView.font = font
         
         let paragraphStyle = NSMutableParagraphStyle()
@@ -140,7 +150,9 @@ struct NativeTextView: NSViewRepresentable {
         }
         
         func textDidChange(_ notification: Notification) {
-            guard let textView = notification.object as? NSTextView else { return }
+            guard let textView = notification.object as? NSTextView else {
+                return
+            }
             self.parent.text = textView.string
             self.parent.onTextChange?()
         }
@@ -156,3 +168,24 @@ class MacEditorTextView: NSTextView {
         return true
     }
 }
+
+
+
+#elseif os(Linux)
+import SwiftOpenUI
+import Foundation
+
+struct NativeTextView: View {
+    @Binding var text: String
+    var fontSize: CGFloat
+    var lineSpacing: CGFloat
+    var minWidth: CGFloat
+    var minHeight: CGFloat
+    var onTextChange: (() -> Void)?
+    @Binding var isEditable: Bool
+    
+    var body: some View {
+        TextEditor(text: $text)
+    }
+}
+#endif
