@@ -2,11 +2,13 @@ import Foundation
 #if os(macOS)
 import CoreServices
 #elseif os(Linux)
-// Nothing yet
+    // Nothing yet
 #endif
 
 class FolderMonitor {
+#if os(macOS)
     private var stream: FSEventStreamRef?
+#endif
     var folderDidChange: (() -> Void)?
     
     init(url: URL) {
@@ -15,14 +17,23 @@ class FolderMonitor {
             // Create a bridge so the C-callback can talk to this Swift class
         var context = FSEventStreamContext(
             version: 0,
-            info: UnsafeMutableRawPointer(Unmanaged.passUnretained(self).toOpaque()),
+            info: UnsafeMutableRawPointer(
+                Unmanaged.passUnretained(self).toOpaque()
+            ),
             retain: nil,
             release: nil,
             copyDescription: nil
         )
         
             // The callback that macOS triggers when ANY file deep in the folder changes
-        let callback: FSEventStreamCallback = { (streamRef, clientCallBackInfo, numEvents, eventPaths, eventFlags, eventIds) in
+        let callback: FSEventStreamCallback = { (
+            streamRef,
+            clientCallBackInfo,
+            numEvents,
+            eventPaths,
+            eventFlags,
+            eventIds
+        ) in
             guard let info = clientCallBackInfo else { return }
             let monitor = Unmanaged<FolderMonitor>.fromOpaque(info).takeUnretainedValue()
             
@@ -39,22 +50,32 @@ class FolderMonitor {
             &context,
             pathsToWatch,
             FSEventStreamEventId(kFSEventStreamEventIdSinceNow),
-            0.5, // 0.5 second delay to batch rapid file generations together
-            UInt32(kFSEventStreamCreateFlagUseCFTypes | kFSEventStreamCreateFlagFileEvents)
+            0.5,
+            // 0.5 second delay to batch rapid file generations together
+            UInt32(
+                kFSEventStreamCreateFlagUseCFTypes | kFSEventStreamCreateFlagFileEvents
+            )
         )
     }
     
     func startMonitoring() {
+#if os(macOS)
         guard let stream = stream else { return }
-        FSEventStreamSetDispatchQueue(stream, DispatchQueue.global(qos: .background))
+        FSEventStreamSetDispatchQueue(
+            stream,
+            DispatchQueue.global(qos: .background)
+        )
         FSEventStreamStart(stream)
+#endif
     }
     
     func stopMonitoring() {
+#if os(macOS)
         guard let stream = stream else { return }
         FSEventStreamStop(stream)
         FSEventStreamInvalidate(stream)
         FSEventStreamRelease(stream)
         self.stream = nil
+#endif
     }
 }
