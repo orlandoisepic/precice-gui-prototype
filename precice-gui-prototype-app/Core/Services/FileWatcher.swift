@@ -5,14 +5,6 @@
 //  Created by Orlando Ackermann on 08.02.26.
 //
 
-
-//
-//  FileWatcher.swift
-//  case-generate-app
-//
-//  Created by Orlando Ackermann on 08.02.26.
-//
-
 #if os(macOS)
 import SwiftUI
 #elseif os(Linux)
@@ -38,6 +30,7 @@ class FileWatcher {
     }
     
     func start() {
+        #if os(macOS)
         guard source == nil else { return }
         
         // 1. Open the file strictly for monitoring (O_EVTONLY)
@@ -93,11 +86,14 @@ class FileWatcher {
         
         source.resume()
         self.source = source
+        #endif
     }
     
     func stop() {
+        #if os(macOS)
         source?.cancel()
         source = nil
         // Note: 'close(fd)' happens in the cancel handler automatically
+        #endif
     }
 }
