@@ -17,6 +17,7 @@ struct EdgeHitShape: Shape {
     var end: CGPoint
     var control: CGPoint
     
+#if os(macOS)
     var animatableData: AnimatablePair<CGPoint.AnimatableData, AnimatablePair<CGPoint.AnimatableData, CGPoint.AnimatableData>> {
         get {
             AnimatablePair(start.animatableData, AnimatablePair(end.animatableData, control.animatableData))
@@ -27,6 +28,7 @@ struct EdgeHitShape: Shape {
             control.animatableData = newValue.second.second
         }
     }
+#endif
     
     func path(in rect: CGRect) -> Path {
         var path = Path()
@@ -34,4 +36,10 @@ struct EdgeHitShape: Shape {
         path.addQuadCurve(to: end, control: control)
         return path
     }
+    
+#if os(Linux)
+    var body: some View {
+        Color.clear
+    }
+#endif
 }
