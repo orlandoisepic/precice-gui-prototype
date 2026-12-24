@@ -38,4 +38,29 @@ struct AppStorage<Value> {
         )
     }
 }
+
+    // No-op for missing View modifiers
+extension View {
+    func contentShape<S>(_ shape: S) -> some View {
+        self
+    }
+}
+
+    // Missing Animation presets
+extension Animation {
+    static var snappy: Animation { .default }
+}
+
+    // macOS-only AppKit stubs
+enum NSWorkspace {
+    static let shared = NSWorkspaceImpl()
+    struct NSWorkspaceImpl {
+        func activateFileViewerSelecting(_ fileURLs: [URL]) {}
+        func open(_ url: URL) {}
+    }
+}
+
+enum NSSound {
+    static func beep() {}
+}
 #endif
